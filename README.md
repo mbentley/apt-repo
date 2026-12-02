@@ -23,7 +23,9 @@ The image keeps the repo's private state apart from what gets served, as two mou
 
 `db/` and `/public/pool/` must stay consistent with each other. If you restore one from a backup, restore the other from the same point in time.
 
-Run the container as the user that owns both directories (`--user "$(id -u):$(id -g)"`). gpg refuses to use a `gnupg/` directory it doesn't own, and everything written to `/public` is world-readable (umask 022), so the web server can read it.
+Run the container as the user that owns the state directory (`--user "$(id -u):$(id -g)"`). gpg refuses to use a `gnupg/` directory it doesn't own. Everything written to `/public` is world-readable (umask 022), so the web server can read it.
+
+If the public directory is group-writable rather than owned by you (e.g. owned by `www-data`, mode `2770`), add `--group-add "$(stat -c %g /srv/apt-repo/public)"`. `docker run --user` drops your supplementary groups, so without it the container can't write there even when your host user is in that group.
 
 ## Build
 
