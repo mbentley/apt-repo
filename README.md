@@ -39,7 +39,7 @@ docker build --pull -t mbentley/reprepro .
 docker run --rm --user "$(id -u):$(id -g)" \
   -v /srv/apt-repo/state:/repo \
   -v /srv/apt-repo/public:/public \
-  -e REPO_ORIGIN=my-repo -e REPO_LABEL=my-repo \
+  -e REPO_ORIGIN=my-repo -e REPO_LABEL=my-repo-label \
   mbentley/reprepro init
 ```
 
@@ -127,6 +127,7 @@ sudo curl -fsSL http://apt.example.com/apt-key.asc \
 Types: deb
 URIs: http://apt.example.com/
 Suites: trixie
+Architectures: amd64
 Components: main
 Signed-By: /etc/apt/keyrings/my-repo.gpg
 ```
@@ -139,5 +140,5 @@ apt policy <package>   # should list http://apt.example.com trixie/main
 For unattended-upgrades, add the repo's origin (`REPO_ORIGIN`) to `Unattended-Upgrade::Origins-Pattern`:
 
 ```text
-"origin=my-repo,codename=trixie";
+"origin=my-repo,label=my-repo,codename=trixie";
 ```
